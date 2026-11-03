@@ -634,7 +634,6 @@ binds {
     // exec or focus
     Mod+P repeat=false hotkey-overlay-title=null { spawn "niri-exec-or-focus" "Myazi" "footclient" "-a" "Myazi" "-T" "yazi" "-L" "yazi"; }
     Mod+C repeat=false hotkey-overlay-title=null { spawn "niri-exec-or-focus" "Mnvim" "footclient" "-a" "Mnvim" "-T" "neovim" "-L" "zellij" "a" "-c" "dev"; }
-    Mod+V repeat=false hotkey-overlay-title=null { spawn "niri-exec-or-focus" "org.telegram.desktop" "Telegram"; }
     Mod+B repeat=false hotkey-overlay-title=null { spawn "niri-exec-or-focus" "zen" "zen-browser"; }
 
     // scratchpads
