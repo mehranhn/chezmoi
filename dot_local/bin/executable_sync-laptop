@@ -117,7 +117,14 @@ flush_pending() {
 
     for folder in "${FOLDERS[@]}"; do
         if [[ ${pending[$folder]+exists} ]]; then
-            sync_folder "$folder" || true
+            if ! sync_folder "$folder"; then
+                echo "Retrying $folder in 3 seconds..."
+                sleep 3
+
+                if ! sync_folder "$folder"; then
+                    echo "ERROR: Synchronization failed after retry: $folder" >&2
+                fi
+            fi
         fi
     done
 
