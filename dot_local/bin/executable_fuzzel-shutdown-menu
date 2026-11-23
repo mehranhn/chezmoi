@@ -1,7 +1,7 @@
 #!/bin/sh
 choices="1: Shutdown\n2: Reboot\n3: Sleep"
 
-chosen=$(echo -e $choices | fuzzel -d --prompt-text "Power Menu: ")
+chosen=$(echo -e $choices | fuzzel -d -p "Power Menu: ")
 
 case $chosen in
     *"Shutdown")

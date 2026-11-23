@@ -9,4 +9,4 @@
 [diff]
     tool = nvim_difftool
 [difftool "nvim_difftool"]
-    cmd = nvim -c \"packadd nvim.difftool\" -c \"DiffTool $LOCAL $REMOTE\"
+    cmd = footclient -T \"gitdiff $LOCAL $REMOTE\" -L nvim -c \"packadd nvim.difftool\" -c \"DiffTool $LOCAL $REMOTE\"

@@ -37,11 +37,11 @@
         "format": "{}",
         "format-en-colemak": "🇺🇸",
         "format-en": "🇬🇧",
-        "format-fa": "🇮🇷",
+        "format-fa": "🇮🇷"
     },
     "hyprland/submap": {
         "format": "<span style=\"italic\">  {}</span>",
-        "tooltip": false,
+        "tooltip": false
     },
     "hyprland/windowcount": {
         "format": "[{}]",

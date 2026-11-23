@@ -1,6 +1,6 @@
 # custom-shader = /home/mhn/.apps/ghostty-shaders/starfield-colors.glsl
-theme = Tomorrow Night Bright
-background-opacity = 0.8
+theme = One Dark Two
+background-opacity = 1
 window-decoration = false
 window-theme = dark
 window-vsync = true

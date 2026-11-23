@@ -498,8 +498,8 @@ binds {
     Mod+Ctrl+U                                         { move-window-to-workspace-up; }
     Mod+Ctrl+Shift+Page_Down hotkey-overlay-title=null { move-workspace-down; }
     Mod+Ctrl+Shift+Page_Up   hotkey-overlay-title=null { move-workspace-up; }
-    Mod+Ctrl+Shift+L                                   { move-workspace-down; }
-    Mod+Ctrl+Shift+U                                   { move-workspace-up; }
+    // Mod+Ctrl+Shift+L                                   { move-workspace-down; }
+    // Mod+Ctrl+Shift+U                                   { move-workspace-up; }
 
     // You can bind mouse wheel scroll ticks using the following syntax.
     // These binds will change direction based on the natural-scroll setting.
@@ -647,6 +647,15 @@ binds {
     Mod+Shift+Q repeat=false hotkey-overlay-title="Shutdown Menu" { spawn "fuzzel-shutdown-menu"; }
     Mod+Shift+Ctrl+Q repeat=false hotkey-overlay-title="Quit" { quit; }
 
+    // mouse
+    Mod+Ctrl+Shift+H repeat=true { spawn "ydotool" "mousemove" "-x" "-20" "-y" "0"; }
+    Mod+Ctrl+Shift+N repeat=true { spawn "ydotool" "mousemove" "-x" "0" "-y" "20"; }
+    Mod+Ctrl+Shift+E repeat=true { spawn "ydotool" "mousemove" "-x" "0" "-y" "-20"; }
+    Mod+Ctrl+Shift+I repeat=true { spawn "ydotool" "mousemove" "-x" "20" "-y" "0"; }
+    Mod+Ctrl+Shift+L repeat=true { spawn "ydotool" "mousemove" "-w" "-x" "0" "-y" "-1"; }
+    Mod+Ctrl+Shift+U repeat=true { spawn "ydotool" "mousemove" "-w" "-x" "0" "-y" "1"; }
+    Mod+Ctrl+Shift+O repeat=false { spawn-sh "sleep 1 && ydotool click 0xC0"; }
+    Mod+Ctrl+Shift+Apostrophe repeat=false { spawn "ydotool" "click" "-D" "100" "0xC1"; }
 }
 
 recent-windows {
