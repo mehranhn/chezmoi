@@ -1,0 +1,156 @@
+#!/usr/bin/env bash
+
+set -u
+
+REMOTE_HOST="lp"
+REMOTE_BASE="/.files/Projects/real"
+
+FOLDERS=(
+    "/.files/Projects/real/tunnelguard"
+    "/.files/Projects/real/wire"
+    "/.files/Projects/real/vpn"
+)
+
+DEBOUNCE=1
+
+# Pending folders waiting for synchronization
+declare -A pending=()
+
+sync_folder() {
+    local folder="$1"
+    local name
+
+    name=$(basename "$folder")
+
+    echo "[$(date '+%F %T')] Syncing $folder..."
+
+    if rsync \
+        -avh \
+        --delete-delay \
+        --exclude='.git/' \
+        --filter=':- .gitignore' \
+        -e ssh \
+        -- "$folder/" \
+        "$REMOTE_HOST:$REMOTE_BASE/$name/"; then
+
+        echo "[$(date '+%F %T')] SUCCESS: $folder"
+        return 0
+    else
+        local status=$?
+
+        echo "[$(date '+%F %T')] ERROR: Failed to sync $folder (rsync exit code: $status)" >&2
+        return "$status"
+    fi
+}
+
+sync_all() {
+    local folder
+
+    for folder in "${FOLDERS[@]}"; do
+        [[ -d "$folder" ]] && sync_folder "$folder" || true
+    done
+}
+
+find_folder() {
+    local path="$1"
+    local folder
+
+    for folder in "${FOLDERS[@]}"; do
+        case "$path" in
+            "$folder"/*|"$folder")
+                printf '%s\n' "$folder"
+                return 0
+                ;;
+        esac
+    done
+
+    return 1
+}
+
+is_ignored() {
+    local folder="$1"
+    local path="$2"
+    local git_root
+    local relative_path
+
+    git_root=$(git -C "$folder" rev-parse --show-toplevel 2>/dev/null) || return 1
+
+    case "$path" in
+        "$git_root")
+            relative_path="."
+            ;;
+        "$git_root"/*)
+            relative_path="${path#"$git_root"/}"
+            ;;
+        *)
+            return 1
+            ;;
+    esac
+
+    git -C "$git_root" check-ignore --no-index -q -- "$relative_path" 2>/dev/null
+}
+
+queue_change() {
+    local path="$1"
+    local folder
+
+    # Skip Git internals
+    case "$path" in
+        */.git/*|*/.git)
+            return
+            ;;
+    esac
+
+    folder=$(find_folder "$path") || return
+
+    # Skip ignored files and directories
+    if is_ignored "$folder" "$path"; then
+        return
+    fi
+
+    echo "Change detected: $path"
+    pending["$folder"]=1
+}
+
+flush_pending() {
+    local folder
+
+    for folder in "${FOLDERS[@]}"; do
+        if [[ ${pending[$folder]+exists} ]]; then
+            sync_folder "$folder" || true
+        fi
+    done
+
+    pending=()
+}
+
+# Open watcher BEFORE initial sync to avoid missing changes during startup.
+exec {watch_fd}< <(
+    inotifywait -m -r -q \
+        -e close_write,create,delete,move \
+        --format '%w%f%0' \
+        -- "${FOLDERS[@]}"
+)
+
+# Initial synchronization
+sync_all
+
+echo "Watching for changes..."
+
+while IFS= read -r -d '' -u "$watch_fd" changed; do
+
+    queue_change "$changed"
+
+    # Collect additional changes until there is a quiet period.
+    while IFS= read -r -d '' -t "$DEBOUNCE" -u "$watch_fd" more_changed; do
+        queue_change "$more_changed"
+    done
+
+    # Synchronize each affected folder exactly once.
+    if (( ${#pending[@]} > 0 )); then
+        flush_pending
+    fi
+
+done
+
+echo "Watcher stopped."

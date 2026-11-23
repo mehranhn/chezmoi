@@ -1,0 +1,54 @@
+#!/usr/bin/env bash
+
+set -u
+
+REMOTE_HOST="pc"
+REMOTE_BASE="/.files/Projects/real"
+
+FOLDERS=(
+    "/.files/Projects/real/tunnelguard"
+    "/.files/Projects/real/wire"
+    "/.files/Projects/real/vpn"
+)
+
+DEBOUNCE=1
+
+# Pending folders waiting for synchronization
+declare -A pending=()
+
+sync_folder() {
+    local folder="$1"
+    local name
+
+    name=$(basename "$folder")
+
+    echo "[$(date '+%F %T')] Syncing $folder..."
+
+    if rsync \
+        -avh \
+        --delete-delay \
+        --exclude='.git/' \
+        --filter=':- .gitignore' \
+        -e ssh \
+        -- "$folder/" \
+        "$REMOTE_HOST:$REMOTE_BASE/$name/"; then
+
+        echo "[$(date '+%F %T')] SUCCESS: $folder"
+        return 0
+    else
+        local status=$?
+
+        echo "[$(date '+%F %T')] ERROR: Failed to sync $folder (rsync exit code: $status)" >&2
+        return "$status"
+    fi
+}
+
+sync_all() {
+    local folder
+
+    for folder in "${FOLDERS[@]}"; do
+        [[ -d "$folder" ]] && sync_folder "$folder" || true
+    done
+}
+
+sync_all
