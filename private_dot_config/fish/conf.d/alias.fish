@@ -5,6 +5,7 @@ alias fgrep='fgrep --color=auto'
 
 # my custom
 alias ls="eza -lg --icons --group-directories-first"
+alias zls="zellij a -c sync -- sync-laptop"
 alias dt="date '+%m/%d/%Y %H:%M:%S'"
 # alias lf="lfub"
 alias cat="bat --style plain --paging never"
