@@ -1,6 +1,10 @@
 include "config-device.kdl"
 // https://yalter.github.io/niri/Configuration:-Introduction
 
+environment {
+    TERMINAL "footclient"
+}
+
 input {
     keyboard {
         xkb {
@@ -279,6 +283,7 @@ window-rule {
 window-rule {
     match app-id="Myazi"
     match app-id="Mnvim"
+    match app-id="Mnvim2"
     match app-id="zen"
     match app-id="org.qbittorrent.qBittorrent" title="^qBittorrent.*"
     match app-id="com.obsproject.Studio"
@@ -634,6 +639,7 @@ binds {
     // exec or focus
     Mod+P repeat=false hotkey-overlay-title=null { spawn "niri-exec-or-focus" "Myazi" "footclient" "-a" "Myazi" "-T" "yazi" "-L" "yazi"; }
     Mod+C repeat=false hotkey-overlay-title=null { spawn "niri-exec-or-focus" "Mnvim" "footclient" "-a" "Mnvim" "-T" "neovim" "-L" "zellij" "a" "-c" "dev"; }
+    Mod+V repeat=false hotkey-overlay-title=null { spawn "niri-exec-or-focus" "Mnvim2" "footclient" "-a" "Mnvim2" "-T" "neovim" "-L" "zellij" "a" "-c" "dev2"; }
     Mod+B repeat=false hotkey-overlay-title=null { spawn "niri-exec-or-focus" "zen" "zen-browser"; }
 
     // scratchpads

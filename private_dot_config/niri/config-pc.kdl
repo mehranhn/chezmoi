@@ -140,7 +140,7 @@ window-rule {
 }
 
 window-rule {
-    match app-id="psysonic-bin"
+    match app-id="Mnvim2"
 
     open-on-workspace "r4"
 }
@@ -162,6 +162,12 @@ window-rule {
     match app-id="org.gajim.Gajim"
 
     open-on-workspace "r6"
+}
+
+window-rule {
+    match app-id="psysonic-bin"
+
+    open-on-workspace "r7"
 }
 
 window-rule {
