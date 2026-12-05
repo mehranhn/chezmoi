@@ -81,8 +81,8 @@ behavior_order = [ "lock", "screen-off" ]
     timeout = 660.0
 
 [keybinds]
-category_next = [ "Ctrl+U200D" ]
-category_previous = [ "Ctrl+Shift+division" ]
+category_next = [ "Ctrl+grave" ]
+category_previous = [ "Ctrl+Shift+asciitilde" ]
 down = [ "Down", "Ctrl+n", "Tab" ]
 tab_next = [ "Ctrl+Tab" ]
 tab_previous = [ "Ctrl+Shift+ISO_Left_Tab" ]
