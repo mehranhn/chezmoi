@@ -1,6 +1,9 @@
 # custom-shader = /home/mhn/.apps/ghostty-shaders/starfield-colors.glsl
-theme = One Dark Two
-background-opacity = 1
+theme = noctalia
+background-blur = true
+# background-image-opacity = 0.80
+background-opacity = 0.80
+background-opacity-cells = true
 window-decoration = false
 window-theme = dark
 window-vsync = true

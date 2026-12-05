@@ -191,19 +191,19 @@ blur {
     // saturation 1.5
 }
 
-// spawn-at-startup "mpd"
+spawn-at-startup "noctalia"
 spawn-at-startup "/usr/lib/xdg-desktop-portal" "-r"
-// spawn-at-startup "hyprpaper" // hyprpaper.service
-spawn-sh-at-startup "swayidle -C ~/.config/swayidle/config-niri"
-spawn-at-startup "gammastep-indicator" "-r" "-l" "35.73001482117079:51.307652033138496"
-spawn-sh-at-startup "dunst ~/.config/dunst/dunstrc" // dunst.service
 spawn-at-startup "udiskie"
-// spawn-at-startup "foot" "-s" // foot-server.service
-spawn-at-startup "wl-paste" "--watch" "clipvault" "store"
-// spawn-at-startup "/usr/lib/hyprpolkitagent/hyprpolkitagent" // hyprpolkitagent.service
 spawn-at-startup "easyeffects" "--gapplication-service"
-spawn-at-startup "nm-applet"
-spawn-at-startup "blueman-applet"
+// spawn-at-startup "hyprpaper" // hyprpaper.service
+// spawn-sh-at-startup "swayidle -C ~/.config/swayidle/config-niri"
+// spawn-at-startup "gammastep-indicator" "-r" "-l" "35.73001482117079:51.307652033138496"
+// spawn-sh-at-startup "dunst ~/.config/dunst/dunstrc" // dunst.service
+// spawn-at-startup "foot" "-s" // foot-server.service
+// spawn-at-startup "wl-paste" "--watch" "clipvault" "store"
+// spawn-at-startup "/usr/lib/hyprpolkitagent/hyprpolkitagent" // hyprpolkitagent.service
+// spawn-at-startup "nm-applet"
+// spawn-at-startup "blueman-applet"
 
 hotkey-overlay {
     // Uncomment this line to disable the "Important Hotkeys" pop-up at startup.
@@ -260,14 +260,14 @@ window-rule {
     clip-to-geometry true
 }
 
-layer-rule {
-    match namespace="launcher"
-
-    background-effect {
-        xray false
-        blur true
-    }
-}
+// layer-rule {
+//     match namespace="launcher"
+// 
+//     background-effect {
+//         xray false
+//         blur true
+//     }
+// }
 
 layer-rule {
     match namespace="notifications"
@@ -405,39 +405,39 @@ binds {
     Mod+Shift+Slash { show-hotkey-overlay; }
 
     Mod+Q repeat=false hotkey-overlay-title="Open a Terminal: foot" { spawn "footclient"; }
-    Alt+Space repeat=false hotkey-overlay-title="Run an Application: fuzzel" { spawn "fuzzel"; }
+    // Mod+Space repeat=false hotkey-overlay-title="Run an Application: fuzzel" { spawn "fuzzel"; }
+    Alt+Space repeat=false hotkey-overlay-title="Application Launcher" { spawn "noctalia" "msg" "panel-open" "launcher"; }
 
     // sound and microphone
-    Alt+F1 hotkey-overlay-title=null repeat=false allow-when-locked=true { spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SINK@" "toggle"; }
-    Alt+F2 hotkey-overlay-title=null allow-when-locked=true { spawn "wpctl" "set-volume" "-l" "1.0" "@DEFAULT_AUDIO_SINK@" "5%-"; }
-    Alt+F3 hotkey-overlay-title=null allow-when-locked=true { spawn "wpctl" "set-volume" "-l" "1.0" "@DEFAULT_AUDIO_SINK@" "5%+"; }
-    Super+F1 hotkey-overlay-title=null repeat=false allow-when-locked=true { spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SOURCE@" "toggle"; }
-    Super+F2 hotkey-overlay-title=null allow-when-locked=true { spawn "wpctl" "set-volume" "-l" "1.0" "@DEFAULT_AUDIO_SOURCE@" "5%-"; }
-    Super+F3 hotkey-overlay-title=null allow-when-locked=true { spawn "wpctl" "set-volume" "-l" "1.0" "@DEFAULT_AUDIO_SOURCE@" "5%+"; }
+    Alt+F1 repeat=false allow-when-locked=true { spawn "noctalia" "msg" "volume-mute"; }
+    Alt+F2 allow-when-locked=true { spawn "noctalia" "msg" "volume-down" "5"; }
+    Alt+F3 allow-when-locked=true { spawn "noctalia" "msg" "volume-up" "5"; }
+    Super+F1 repeat=false allow-when-locked=true { spawn "noctalia" "msg" "mic-mute"; }
+    Super+F2 allow-when-locked=true { spawn "noctalia" "msg" "mic-volume-down" "5"; }
+    Super+F3 allow-when-locked=true { spawn "noctalia" "msg" "mic-volume-up" "5"; }
 
-    XF86AudioRaiseVolume hotkey-overlay-title=null allow-when-locked=true { spawn "wpctl" "set-volume" "-l" "1.0" "@DEFAULT_AUDIO_SINK@" "5%+"; }
-    XF86AudioLowerVolume hotkey-overlay-title=null allow-when-locked=true { spawn "wpctl" "set-volume" "-l" "1.0" "@DEFAULT_AUDIO_SINK@" "5%-"; }
-    XF86AudioMute hotkey-overlay-title=null repeat=false allow-when-locked=true { spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SINK@" "toggle"; }
-    XF86AudioMicMute hotkey-overlay-title=null repeat=false allow-when-locked=true { spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SOURCE@" "toggle"; }
-    Super+XF86AudioMute hotkey-overlay-title=null repeat=false allow-when-locked=true { spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SOURCE@" "toggle"; }
-    Super+XF86AudioRaiseVolume hotkey-overlay-title=null allow-when-locked=true { spawn "wpctl" "set-volume" "-l" "1.0" "@DEFAULT_AUDIO_SOURCE@" "5%+"; }
-    Super+XF86AudioLowerVolume hotkey-overlay-title=null allow-when-locked=true { spawn "wpctl" "set-volume" "-l" "1.0" "@DEFAULT_AUDIO_SOURCE@" "5%-"; }
+    XF86AudioRaiseVolume allow-when-locked=true { spawn "noctalia" "msg" "volume-up" "5"; }
+    XF86AudioLowerVolume allow-when-locked=true { spawn "noctalia" "msg" "volume-down" "5"; }
+    XF86AudioMute repeat=false allow-when-locked=true { spawn "noctalia" "msg" "volume-mute"; }
+    XF86AudioMicMute repeat=false allow-when-locked=true { spawn "noctalia" "msg" "mic-mute"; }
+    Super+XF86AudioMute repeat=false allow-when-locked=true { spawn "noctalia" "msg" "mic-mute"; }
+    Super+XF86AudioRaiseVolume allow-when-locked=true { spawn "noctalia" "msg" "mic-volume-up" "5"; }
+    Super+XF86AudioLowerVolume allow-when-locked=true { spawn "noctalia" "msg" "mic-volume-down" "5"; }
 
-    // sound and microphone ashell
-    // Alt+F1 hotkey-overlay-title=null repeat=false allow-when-locked=true { spawn "ashell" "msg" "volume-toggle-mute"; }
-    // Alt+F2 hotkey-overlay-title=null allow-when-locked=true { spawn "ashell" "msg" "volume-down"; }
-    // Alt+F3 hotkey-overlay-title=null allow-when-locked=true { spawn "ashell" "msg" "volume-up"; }
-    // Super+F1 hotkey-overlay-title=null repeat=false allow-when-locked=true { spawn "ashell" "msg" "microphone-toggle-mute"; }
-    // Super+F2 hotkey-overlay-title=null allow-when-locked=true { spawn "ashell" "msg" "microphone-down"; }
-    // Super+F3 hotkey-overlay-title=null allow-when-locked=true { spawn "ashell" "msg" "microphone-up"; }
+    // Alt+F1 hotkey-overlay-title=null repeat=false allow-when-locked=true { spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SINK@" "toggle"; }
+    // Alt+F2 hotkey-overlay-title=null allow-when-locked=true { spawn "wpctl" "set-volume" "-l" "1.0" "@DEFAULT_AUDIO_SINK@" "5%-"; }
+    // Alt+F3 hotkey-overlay-title=null allow-when-locked=true { spawn "wpctl" "set-volume" "-l" "1.0" "@DEFAULT_AUDIO_SINK@" "5%+"; }
+    // Super+F1 hotkey-overlay-title=null repeat=false allow-when-locked=true { spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SOURCE@" "toggle"; }
+    // Super+F2 hotkey-overlay-title=null allow-when-locked=true { spawn "wpctl" "set-volume" "-l" "1.0" "@DEFAULT_AUDIO_SOURCE@" "5%-"; }
+    // Super+F3 hotkey-overlay-title=null allow-when-locked=true { spawn "wpctl" "set-volume" "-l" "1.0" "@DEFAULT_AUDIO_SOURCE@" "5%+"; }
 
-    // XF86AudioRaiseVolume hotkey-overlay-title=null allow-when-locked=true { spawn "ashell" "msg" "volume-up"; }
-    // XF86AudioLowerVolume hotkey-overlay-title=null allow-when-locked=true { spawn "ashell" "msg" "volume-down"; }
-    // XF86AudioMute hotkey-overlay-title=null repeat=false allow-when-locked=true { spawn "ashell" "msg" "volume-toggle-mute"; }
-    // XF86AudioMicMute hotkey-overlay-title=null repeat=false allow-when-locked=true { spawn "ashell" "msg" "microphone-toggle-mute"; }
-    // Super+XF86AudioMute hotkey-overlay-title=null repeat=false allow-when-locked=true { spawn "ashell" "msg" "microphone-toggle-mute"; }
-    // Super+XF86AudioRaiseVolume hotkey-overlay-title=null allow-when-locked=true { spawn "ashell" "msg" "microphone-up"; }
-    // Super+XF86AudioLowerVolume hotkey-overlay-title=null allow-when-locked=true { spawn "ashell" "msg" "microphone-down"; }
+    // XF86AudioRaiseVolume hotkey-overlay-title=null allow-when-locked=true { spawn "wpctl" "set-volume" "-l" "1.0" "@DEFAULT_AUDIO_SINK@" "5%+"; }
+    // XF86AudioLowerVolume hotkey-overlay-title=null allow-when-locked=true { spawn "wpctl" "set-volume" "-l" "1.0" "@DEFAULT_AUDIO_SINK@" "5%-"; }
+    // XF86AudioMute hotkey-overlay-title=null repeat=false allow-when-locked=true { spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SINK@" "toggle"; }
+    // XF86AudioMicMute hotkey-overlay-title=null repeat=false allow-when-locked=true { spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SOURCE@" "toggle"; }
+    // Super+XF86AudioMute hotkey-overlay-title=null repeat=false allow-when-locked=true { spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SOURCE@" "toggle"; }
+    // Super+XF86AudioRaiseVolume hotkey-overlay-title=null allow-when-locked=true { spawn "wpctl" "set-volume" "-l" "1.0" "@DEFAULT_AUDIO_SOURCE@" "5%+"; }
+    // Super+XF86AudioLowerVolume hotkey-overlay-title=null allow-when-locked=true { spawn "wpctl" "set-volume" "-l" "1.0" "@DEFAULT_AUDIO_SOURCE@" "5%-"; }
 
     // player
     XF86AudioPlay repeat=false allow-when-locked=true { spawn-sh "playerctl play-pause"; }
@@ -446,12 +446,10 @@ binds {
     XF86AudioNext repeat=false allow-when-locked=true { spawn-sh "playerctl next"; }
 
     // brightness
+    XF86MonBrightnessUp allow-when-locked=true { spawn "noctalia" "msg" "brightness-up"; }
+    XF86MonBrightnessDown allow-when-locked=true { spawn "noctalia" "msg" "brightness-down"; }
     // XF86MonBrightnessUp  cooldown-ms=100 allow-when-locked=true { spawn "brightnessctl" "--class=backlight" "set" "+5%"; }
     // XF86MonBrightnessDown cooldown-ms=100 allow-when-locked=true { spawn "brightnessctl" "--class=backlight" "set" "5%-"; }
-
-    // brightness ashell
-    XF86MonBrightnessUp  cooldown-ms=100 allow-when-locked=true { spawn "ashell" "msg" "brightness-up"; }
-    XF86MonBrightnessDown cooldown-ms=100 allow-when-locked=true { spawn "ashell" "msg" "brightness-down"; }
 
     Mod+O repeat=false { toggle-overview; }
 
@@ -620,9 +618,14 @@ binds {
     // Mod+Space       { switch-layout "next"; }
     // Mod+Shift+Space { switch-layout "prev"; }
 
-    Mod+Shift+R      repeat=false hotkey-overlay-title="Screenshot"            { screenshot; }
-    Mod+Ctrl+R       repeat=false hotkey-overlay-title="Screenshot Window" { screenshot-window; }
-    Mod+Shift+Ctrl+R repeat=false hotkey-overlay-title="Screenshot Screen" { screenshot-screen; }
+    Alt+Ctrl+R     repeat=false hotkey-overlay-title="Screenshot Annotate" { spawn "noctalia" "msg" "screenshot-annotate"; }
+    Mod+Shift+R      repeat=false hotkey-overlay-title="Screenshot"          { spawn "noctalia" "msg" "screenshot-region"; }
+    Mod+Ctrl+R       repeat=false hotkey-overlay-title="Screenshot Window"   { spawn "noctalia" "msg" "screenshot-window"; }
+    Mod+Shift+Ctrl+R repeat=false hotkey-overlay-title="Screenshot Screen"   { spawn "noctalia" "msg" "screenshot-fullscreen"; }
+
+    // Mod+Shift+R      repeat=false hotkey-overlay-title="Screenshot"            { screenshot; }
+    // Mod+Ctrl+R       repeat=false hotkey-overlay-title="Screenshot Window" { screenshot-window; }
+    // Mod+Shift+Ctrl+R repeat=false hotkey-overlay-title="Screenshot Screen" { screenshot-screen; }
 
     Mod+BracketRight            hotkey-overlay-title="Set Window To Dynamic Cast Target" { set-dynamic-cast-window; }
     Mod+Shift+BracketRight      hotkey-overlay-title="Set Monitor To Dynamic Cast Target" { set-dynamic-cast-monitor; }
@@ -631,10 +634,13 @@ binds {
     Mod+Escape allow-inhibiting=false { toggle-keyboard-shortcuts-inhibit; }
 
     Mod+BackSlash repeat=false hotkey-overlay-title="Turn Off Monitors" { power-off-monitors; }
-    Mod+Shift+BackSlash repeat=false hotkey-overlay-title="Lock the Screen: hyprlock" { spawn "hyprlock"; }
-    Mod+Ctrl+Shift+BackSlash repeat=false hotkey-overlay-title="Trigger Idle" { spawn "killall" "-SIGUSR1" "swayidle"; }
+    Mod+Shift+BackSlash hotkey-overlay-title="Lock Screen" { spawn "noctalia" "msg" "session" "lock"; }
+    Mod+Ctrl+Shift+BackSlash hotkey-overlay-title="Lock Screen And Turn Off Monitors" { spawn "sh" "-c" "noctalia msg session lock && niri msg action power-off-monitors"; }
 
-    Mod+Shift+V repeat=false hotkey-overlay-title="Clipboard History" { spawn-sh "clipvault list | fuzzel -d -p 'clipvault: ' | clipvault get | wl-copy"; }
+    //Mod+Shift+V repeat=false hotkey-overlay-title="Clipboard History" { spawn-sh "clipvault list | fuzzel -d -p 'clipvault: ' | clipvault get | wl-copy"; }
+    Mod+Shift+V repeat=false hotkey-overlay-title="Clipboard Manager" { spawn "noctalia" "msg" "panel-toggle" "clipboard"; }
+    Mod+D repeat=false hotkey-overlay-title="Control Center" { spawn "noctalia" "msg" "panel-toggle" "control-center"; }
+    Mod+Shift+M repeat=false hotkey-overlay-title="Wallpaper" { spawn "noctalia" "msg" "panel-toggle" "wallpaper"; }
 
     // exec or focus
     Mod+P repeat=false hotkey-overlay-title=null { spawn "niri-exec-or-focus" "Myazi" "footclient" "-a" "Myazi" "-T" "yazi" "-L" "yazi"; }
@@ -647,11 +653,14 @@ binds {
     Mod+Shift+Y repeat=false hotkey-overlay-title="Toggle Scratchpad: Mmixer" { spawn "nscratch" "-a" "-m" "-id" "Mmixer" "-s" "footclient -a Mmixer -T wiremix -L wiremix -v output"; }
     Mod+Shift+CTRL+Y repeat=false hotkey-overlay-title="Toggle Scratchpad: pavucontrol" { spawn "nscratch" "-a" "-m" "-id" "org.pulseaudio.pavucontrol" "-s" "pavucontrol -t 4"; }
 
-    Mod+Grave repeat=false hotkey-overlay-title=null { spawn "killall" "-SIGUSR1" "waybar"; }
+    Mod+Grave repeat=false hotkey-overlay-title=null { spawn "noctalia" "msg" "bar-toggle"; }
+    //Mod+Grave repeat=false hotkey-overlay-title=null { spawn "killall" "-SIGUSR1" "waybar"; }
     // Mod+Grave repeat=false hotkey-overlay-title=null { spawn "ashell" "msg" "toggle-visibility"; }
 
-    Mod+Shift+Q repeat=false hotkey-overlay-title="Shutdown Menu" { spawn "fuzzel-shutdown-menu"; }
-    Mod+Shift+Ctrl+Q repeat=false hotkey-overlay-title="Quit" { quit; }
+    // Mod+Shift+Q repeat=false hotkey-overlay-title="Shutdown Menu" { spawn "fuzzel-shutdown-menu"; }
+    // Mod+Shift+Ctrl+Q repeat=false hotkey-overlay-title="Quit" { quit; }
+    Mod+Shift+Q repeat=false hotkey-overlay-title="Power Menu: Toggle" { spawn "noctalia" "msg" "panel-toggle" "session"; }
+    Mod+M repeat=false hotkey-overlay-title="Dash" { spawn "noctalia" "msg" "panel-toggle" "tray-drawer"; }
 
     // mouse
     Mod+Ctrl+Shift+H repeat=true { spawn "ydotool" "mousemove" "-x" "-20" "-y" "0"; }
@@ -662,6 +671,8 @@ binds {
     Mod+Ctrl+Shift+U repeat=true { spawn "ydotool" "mousemove" "-w" "-x" "0" "-y" "1"; }
     Mod+Ctrl+Shift+O repeat=false { spawn-sh "sleep 1 && ydotool click 0xC0"; }
     Mod+Ctrl+Shift+Apostrophe repeat=false { spawn "ydotool" "click" "-D" "100" "0xC1"; }
+
+    // Mod+Tab         { spawn "noctalia" "msg" "window-switcher" "hold" "output"; }
 }
 
 recent-windows {
@@ -674,3 +685,5 @@ recent-windows {
         Alt+Shift+Tab   { previous-window scope="all"; }
     }
 }
+
+include "noctalia.kdl"

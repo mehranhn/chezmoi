@@ -1,0 +1,329 @@
+[bar]
+order = [ "default" ]
+
+    [bar.default]
+    background_opacity = 0.8999999798834324
+    center = [ "clock", "notifications", "privacy" ]
+    end = [ "audio_visualizer", "media", "tray", "group:g3", "group:g1", "group:g2", "control-center" ]
+    panel_overlap = 3
+    shadow = false
+    start = [ "workspaces", "active_window" ]
+
+        [[bar.default.capsule_group]]
+        accordion = false
+        accordion_direction = "end"
+        border_width = 1.0
+        enabled = true
+        fill = "surface_container"
+        id = "g1"
+        members = [ "cpu", "ram", "network_rx", "network_tx" ]
+        opacity = 1.0
+        padding = 6.0
+
+        [[bar.default.capsule_group]]
+        accordion = false
+        accordion_direction = "end"
+        border_width = 1.0
+        enabled = true
+        fill = "surface_container"
+        id = "g2"
+        members = [ "bluetooth", "network", "battery" ]
+        opacity = 1.0
+        padding = 6.0
+
+        [[bar.default.capsule_group]]
+        accordion = false
+        accordion_direction = "end"
+        border_width = 1.0
+        enabled = true
+        fill = "surface_container"
+        id = "g3"
+        members = [ "caffeine", "keyboard_layout", "input_volume", "volume", "brightness" ]
+        opacity = 1.0
+        padding = 6.0
+
+[bluetooth]
+connect_when_enabled = true
+connection_notifications = true
+
+[calendar]
+enabled = true
+
+    [calendar.account.radicale]
+    name = "Radicale"
+    provider = "custom"
+    server_url = "https://radicale.vpguard.net"
+    type = "caldav"
+    username = "mhn"
+
+[desktop_widgets]
+schema_version = 2
+widget_order = []
+
+    [desktop_widgets.grid]
+    cell_size = 16
+    major_interval = 4
+    visible = true
+
+    [desktop_widgets.widget]
+
+[idle]
+behavior_order = [ "lock", "screen-off" ]
+
+    [idle.behavior.lock]
+    action = "lock"
+    enabled = true
+    timeout = 600.0
+
+    [idle.behavior.screen-off]
+    action = "screen_off"
+    enabled = true
+    timeout = 660.0
+
+[keybinds]
+down = [ "Down", "Ctrl+n" ]
+up = [ "Up", "Ctrl+e" ]
+
+[location]
+latitude = 29.26623491497582
+longitude = 51.2190512628654
+
+[lockscreen_widgets]
+enabled = true
+schema_version = 2
+widget_order = [
+    "lockscreen-login-box@HDMI-A-1",
+    "lockscreen-login-box@DP-1",
+    "lockscreen-widget-0000000000000001",
+    "lockscreen-widget-0000000000000002"
+]
+
+    [lockscreen_widgets.grid]
+    cell_size = 16
+    major_interval = 4
+    visible = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@DP-1"]
+    box_height = 70.0
+    box_width = 400.0
+    cx = 960.0
+    cy = 540.0
+    output = "DP-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@DP-1".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = true
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "compact"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = false
+        show_media = true
+        show_media_controls = true
+        show_password_reveal = false
+        show_session_buttons = true
+        show_unlock_hint = false
+        show_weather = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-1"]
+    box_height = 70.0
+    box_width = 400.0
+    cx = 960.0
+    cy = 540.0
+    output = "HDMI-A-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-1".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "compact"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = false
+        show_media = true
+        show_media_controls = true
+        show_password_reveal = false
+        show_session_buttons = true
+        show_unlock_hint = false
+        show_weather = true
+
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000001]
+    box_height = 176.0
+    box_width = 336.0
+    cx = 1688.0
+    cy = 116.0
+    output = "DP-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "clock"
+
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000001.settings]
+        background = false
+        center_text = true
+        clock_style = "digital"
+        shadow = false
+
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000002]
+    box_height = 176.0
+    box_width = 336.0
+    cx = 1688.0
+    cy = 124.0
+    output = "HDMI-A-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "clock"
+
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000002.settings]
+        background = false
+        center_text = true
+        clock_style = "digital"
+        shadow = false
+
+[nightlight]
+enabled = true
+
+[notification]
+follow_focused_output = true
+offset_y = 20
+
+[osd]
+border = false
+follow_focused_output = true
+
+    [osd.kinds]
+    keyboard_layout = false
+
+[plugins]
+enabled = [ "emrtnn/pass" ]
+
+[shell]
+font_family = "Inter"
+polkit_agent = true
+screen_time_enabled = true
+
+    [shell.keyboard_layout.custom_labels]
+    "English (Colemak)" = "C"
+    "English (US)" = "E"
+    Persian = "P"
+
+    [shell.launcher]
+    auto_paste = "ctrl_v"
+    categories = false
+    compact = true
+    layout = "simple"
+    pinned = [ "org.telegram.desktop", "org.gajim.Gajim" ]
+
+    [shell.panel]
+    session_placement = "floating"
+    session_position = "center"
+
+    [shell.screen_corners]
+    enabled = true
+
+    [shell.screenshot]
+    directory = "/home/mhn/Pictures/Screenshots"
+    remember_last_region = true
+
+    [shell.session]
+    grid = true
+
+        [[shell.session.actions]]
+        action = "lock"
+        countdown_seconds = 0.0
+        enabled = true
+        shortcut = "3"
+        variant = "default"
+
+        [[shell.session.actions]]
+        action = "reboot"
+        countdown_seconds = 0.0
+        enabled = true
+        shortcut = "2"
+        variant = "default"
+
+        [[shell.session.actions]]
+        action = "shutdown"
+        countdown_seconds = 0.0
+        enabled = true
+        shortcut = "1"
+        variant = "destructive"
+
+[theme]
+builtin = "Tokyo-Night"
+community_palette = "ADW"
+mode = "dark"
+wallpaper_scheme = "m3-content"
+
+    [theme.templates]
+    builtin_ids = [ "btop", "cava", "foot", "gtk3", "gtk4", "ghostty", "luciole", "niri", "qt" ]
+
+[wallpaper]
+directory = "/home/mhn/.wallpaper"
+
+    [wallpaper.default]
+    path = "/home/mhn/.wallpaper/Wallpaper Alchemy - Frieren Fantasy Wallpaper – Magical World 4K.jpg"
+
+    [wallpaper.last]
+    path = "/home/mhn/.wallpaper/Wallpaper Alchemy - Frieren Fantasy Wallpaper – Magical World 4K.jpg"
+
+    [wallpaper.monitors.DP-1]
+    path = "/home/mhn/.wallpaper/Wallpaper Alchemy - Frieren Fantasy Wallpaper – Magical World 4K.jpg"
+
+    [wallpaper.monitors.HDMI-A-1]
+    path = "/home/mhn/.wallpaper/Wallpaper Alchemy - Frieren Fantasy Wallpaper – Magical World 4K.jpg"
+
+    [[wallpaper.favorite]]
+    builtin_palette = "Tokyo-Night"
+    palette_source = "builtin"
+    path = "/home/mhn/.wallpaper/Wallpaper Alchemy - Frieren Fantasy Wallpaper – Magical World 4K.jpg"
+    theme_mode = "dark"
+
+[widget.cpu]
+visualization = "none"
+
+[widget.media]
+hide_when_no_media = true
+max_length = 160
+peek = true
+show_progress = true
+
+[widget.network_rx]
+network_speed_compact = true
+network_speed_unit = "mb"
+visualization = "none"
+
+[widget.network_tx]
+network_speed_compact = true
+network_speed_unit = "mb"
+visualization = "none"
+
+[widget.notifications]
+hide_when_no_unread = true
+
+[widget.privacy]
+hide_inactive = true
+
+[widget.ram]
+visualization = "none"
+
+[widget.weather]
+show_condition = false
+
+[widget.workspaces]
+hide_when_empty = true
