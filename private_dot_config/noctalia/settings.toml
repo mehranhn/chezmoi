@@ -232,7 +232,14 @@ screen_time_enabled = true
     categories = false
     compact = true
     layout = "simple"
-    pinned = [ "org.telegram.desktop", "org.gajim.Gajim" ]
+    pinned = [
+        "org.telegram.desktop",
+        "org.gajim.Gajim",
+        "org.qbittorrent.qBittorrent",
+        "Psysonic",
+        "info.mumble.Mumble",
+        "zen"
+    ]
 
     [shell.panel]
     session_placement = "floating"
