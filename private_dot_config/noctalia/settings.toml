@@ -4,7 +4,7 @@ order = [ "default" ]
     [bar.default]
     background_opacity = 0.8999999798834324
     center = [ "clock", "notifications", "privacy" ]
-    end = [ "audio_visualizer", "media", "tray", "group:g3", "group:g1", "group:g2", "control-center" ]
+    end = [ "audio_visualizer", "media", "tray", "group:g3", "group:g1", "group:g2" ]
     panel_overlap = 3
     shadow = false
     start = [ "workspaces", "active_window" ]
@@ -38,7 +38,7 @@ order = [ "default" ]
         enabled = true
         fill = "surface_container"
         id = "g3"
-        members = [ "caffeine", "keyboard_layout", "input_volume", "volume", "brightness" ]
+        members = [ "keyboard_layout", "input_volume", "volume", "brightness" ]
         opacity = 1.0
         padding = 6.0
 
