@@ -241,6 +241,9 @@ screen_time_enabled = true
         "zen"
     ]
 
+    [shell.mpris]
+    blacklist = [ "zen" ]
+
     [shell.panel]
     session_placement = "floating"
     session_position = "center"
@@ -305,6 +308,10 @@ directory = "/home/mhn/.wallpaper"
     palette_source = "builtin"
     path = "/home/mhn/.wallpaper/Wallpaper Alchemy - Frieren Fantasy Wallpaper – Magical World 4K.jpg"
     theme_mode = "dark"
+
+[widget.clock.actions]
+left = "panel-toggle control-center"
+right = "panel-toggle control-center calendar"
 
 [widget.cpu]
 visualization = "none"
