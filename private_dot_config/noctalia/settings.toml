@@ -81,8 +81,12 @@ behavior_order = [ "lock", "screen-off" ]
     timeout = 660.0
 
 [keybinds]
-down = [ "Down", "Ctrl+n" ]
-up = [ "Up", "Ctrl+e" ]
+category_next = [ "Ctrl+U200D" ]
+category_previous = [ "Ctrl+Shift+division" ]
+down = [ "Down", "Ctrl+n", "Tab" ]
+tab_next = [ "Ctrl+Tab" ]
+tab_previous = [ "Ctrl+Shift+ISO_Left_Tab" ]
+up = [ "Up", "Ctrl+e", "Shift+ISO_Left_Tab" ]
 
 [location]
 latitude = 29.26623491497582
@@ -213,6 +217,7 @@ follow_focused_output = true
 enabled = [ "emrtnn/pass" ]
 
 [shell]
+clipboard_auto_paste = "off"
 font_family = "Inter"
 polkit_agent = true
 screen_time_enabled = true
