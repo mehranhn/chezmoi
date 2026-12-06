@@ -3,11 +3,10 @@ order = [ "default" ]
 
     [bar.default]
     background_opacity = 0.8999999798834324
-    center = [ "clock", "notifications", "privacy" ]
-    end = [ "media", "tray", "group:g3", "group:g1", "group:g2" ]
+    end = [ "media", "group:g4", "group:g3", "group:g1", "group:g2" ]
     panel_overlap = 3
     shadow = false
-    start = [ "workspaces", "active_window" ]
+    start = [ "workspaces", "active_window", "bar_2" ]
 
         [[bar.default.capsule_group]]
         accordion = false
@@ -27,7 +26,7 @@ order = [ "default" ]
         enabled = true
         fill = "surface_container"
         id = "g2"
-        members = [ "battery", "bluetooth", "network" ]
+        members = [ "bar_3", "battery", "bluetooth", "network" ]
         opacity = 1.0
         padding = 6.0
 
@@ -39,6 +38,17 @@ order = [ "default" ]
         fill = "surface_container"
         id = "g3"
         members = [ "keyboard_layout", "input_volume", "volume", "brightness" ]
+        opacity = 1.0
+        padding = 6.0
+
+        [[bar.default.capsule_group]]
+        accordion = true
+        accordion_direction = "start"
+        border_width = 1.0
+        enabled = true
+        fill = "surface_container"
+        id = "g4"
+        members = [ "tray", "eyecare-widget", "bar", "recorder", "button" ]
         opacity = 1.0
         padding = 6.0
 
@@ -55,6 +65,24 @@ enabled = true
     server_url = "https://radicale.vpguard.net"
     type = "caldav"
     username = "mhn"
+
+[[control_center.shortcuts]]
+type = "wifi"
+
+[[control_center.shortcuts]]
+type = "bluetooth"
+
+[[control_center.shortcuts]]
+type = "caffeine"
+
+[[control_center.shortcuts]]
+type = "nightlight"
+
+[[control_center.shortcuts]]
+type = "notification"
+
+[[control_center.shortcuts]]
+type = "borderliner/jalali_calendar:open"
 
 [desktop_widgets]
 schema_version = 2
@@ -213,11 +241,33 @@ follow_focused_output = true
     [osd.kinds]
     keyboard_layout = false
 
+[plugin_settings."crian/screenshot-menu"]
+panel_placement = "attached"
+
 [plugin_settings."emrtnn/pass"]
 refresh_interval = 3600
 
+[plugin_settings."noctalia/screen_recorder"]
+directory = "/home/mhn/Videos/disk1/Recording"
+
+[plugin_settings."noctalia/wallhaven"]
+api_key = ""
+download_dir = "/home/mhn/.wallpaper"
+
 [plugins]
-enabled = [ "emrtnn/pass", "cleboost/ssh-launcher" ]
+auto_update = "official"
+enabled = [
+    "emrtnn/pass",
+    "cleboost/ssh-launcher",
+    "noctalia/world_clock",
+    "noctalia/screen_recorder",
+    "noctalia/notes",
+    "crian/screenshot-menu",
+    "tjswysqh-afk/zellij-provider",
+    "apex077/eyecare",
+    "rylos/usb-manager",
+    "borderliner/jalali_calendar"
+]
 
 [shell]
 clipboard_auto_paste = "off"
@@ -312,12 +362,28 @@ directory = "/home/mhn/.wallpaper"
     path = "/home/mhn/.wallpaper/Wallpaper Alchemy - Frieren Fantasy Wallpaper – Magical World 4K.jpg"
     theme_mode = "dark"
 
+[widget.bar]
+type = "noctalia/world_clock:bar"
+
+[widget.bar_2]
+type = "henriksvensson/beszel-desktop:bar"
+
+[widget.bar_3]
+type = "rylos/usb-manager:bar"
+
+[widget.button]
+type = "crian/screenshot-menu:button"
+
 [widget.clock.actions]
 left = "panel-toggle control-center"
 right = "panel-toggle control-center calendar"
 
 [widget.cpu]
 visualization = "none"
+
+[widget.eyecare-widget]
+font_family = "Hack"
+type = "apex077/eyecare:eyecare-widget"
 
 [widget.media]
 hide_when_no_media = true
@@ -343,6 +409,9 @@ hide_inactive = true
 
 [widget.ram]
 visualization = "none"
+
+[widget.recorder]
+type = "noctalia/screen_recorder:recorder"
 
 [widget.weather]
 show_condition = false
