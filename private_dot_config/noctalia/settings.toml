@@ -27,7 +27,7 @@ order = [ "default" ]
         enabled = true
         fill = "surface_container"
         id = "g2"
-        members = [ "bluetooth", "network", "battery" ]
+        members = [ "battery", "bluetooth", "network" ]
         opacity = 1.0
         padding = 6.0
 
@@ -213,8 +213,11 @@ follow_focused_output = true
     [osd.kinds]
     keyboard_layout = false
 
+[plugin_settings."emrtnn/pass"]
+refresh_interval = 3600
+
 [plugins]
-enabled = [ "emrtnn/pass" ]
+enabled = [ "emrtnn/pass", "cleboost/ssh-launcher" ]
 
 [shell]
 clipboard_auto_paste = "off"
