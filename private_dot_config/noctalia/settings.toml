@@ -4,7 +4,7 @@ order = [ "default" ]
     [bar.default]
     background_opacity = 0.8999999798834324
     center = [ "clock", "notifications", "privacy" ]
-    end = [ "audio_visualizer", "media", "tray", "group:g3", "group:g1", "group:g2" ]
+    end = [ "media", "tray", "group:g3", "group:g1", "group:g2" ]
     panel_overlap = 3
     shadow = false
     start = [ "workspaces", "active_window" ]
