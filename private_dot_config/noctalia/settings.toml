@@ -264,7 +264,6 @@ enabled = [
     "noctalia/notes",
     "crian/screenshot-menu",
     "tjswysqh-afk/zellij-provider",
-    "apex077/eyecare",
     "rylos/usb-manager",
     "borderliner/jalali_calendar"
 ]
@@ -339,22 +338,22 @@ mode = "dark"
 wallpaper_scheme = "m3-content"
 
     [theme.templates]
-    builtin_ids = [ "btop", "cava", "foot", "gtk3", "gtk4", "ghostty", "luciole", "niri", "qt" ]
+    builtin_ids = [ "btop", "cava", "foot", "gtk3", "gtk4", "ghostty", "hyprland", "luciole", "mango", "niri", "qt" ]
 
 [wallpaper]
 directory = "/home/mhn/.wallpaper"
 
     [wallpaper.default]
-    path = "/home/mhn/.wallpaper/Wallpaper Alchemy - Frieren Fantasy Wallpaper – Magical World 4K.jpg"
+    path = "/home/mhn/.wallpaper/sunset-clouds-mountains-anime-scenery-4k-wallpaper-uhdpaper.com-153@5@b.jpg"
 
     [wallpaper.last]
-    path = "/home/mhn/.wallpaper/Wallpaper Alchemy - Frieren Fantasy Wallpaper – Magical World 4K.jpg"
+    path = "/home/mhn/.wallpaper/sunset-clouds-mountains-anime-scenery-4k-wallpaper-uhdpaper.com-153@5@b.jpg"
 
     [wallpaper.monitors.DP-1]
-    path = "/home/mhn/.wallpaper/Wallpaper Alchemy - Frieren Fantasy Wallpaper – Magical World 4K.jpg"
+    path = "/home/mhn/.wallpaper/sunset-clouds-mountains-anime-scenery-4k-wallpaper-uhdpaper.com-153@5@b.jpg"
 
     [wallpaper.monitors.HDMI-A-1]
-    path = "/home/mhn/.wallpaper/Wallpaper Alchemy - Frieren Fantasy Wallpaper – Magical World 4K.jpg"
+    path = "/home/mhn/.wallpaper/sunset-clouds-mountains-anime-scenery-4k-wallpaper-uhdpaper.com-153@5@b.jpg"
 
     [[wallpaper.favorite]]
     builtin_palette = "Tokyo-Night"
@@ -390,6 +389,9 @@ hide_when_no_media = true
 max_length = 160
 peek = true
 show_progress = true
+
+[widget.network]
+show_label = false
 
 [widget.network_rx]
 network_speed_compact = true

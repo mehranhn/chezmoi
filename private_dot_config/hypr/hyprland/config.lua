@@ -13,7 +13,7 @@ hl.config({
             enabled = true,
             -- size = 8,
             passes = 1,
-            -- variant = "kavwase",
+            variant = "heat_shimmer",
             -- xray = false,
             popups = true,
         },
