@@ -6,7 +6,7 @@ order = [ "default" ]
     end = [ "media", "group:g4", "group:g3", "group:g1", "group:g2" ]
     panel_overlap = 3
     shadow = false
-    start = [ "workspaces", "active_window", "bar_2" ]
+    start = [ "workspaces", "active_window" ]
 
         [[bar.default.capsule_group]]
         accordion = false
@@ -344,16 +344,16 @@ wallpaper_scheme = "m3-content"
 directory = "/home/mhn/.wallpaper"
 
     [wallpaper.default]
-    path = "/home/mhn/.wallpaper/sunset-clouds-mountains-anime-scenery-4k-wallpaper-uhdpaper.com-153@5@b.jpg"
+    path = "/home/mhn/.wallpaper/Wallpaper Alchemy - Frieren Fantasy Wallpaper – Magical World 4K.jpg"
 
     [wallpaper.last]
-    path = "/home/mhn/.wallpaper/sunset-clouds-mountains-anime-scenery-4k-wallpaper-uhdpaper.com-153@5@b.jpg"
+    path = "/home/mhn/.wallpaper/Wallpaper Alchemy - Frieren Fantasy Wallpaper – Magical World 4K.jpg"
 
     [wallpaper.monitors.DP-1]
-    path = "/home/mhn/.wallpaper/sunset-clouds-mountains-anime-scenery-4k-wallpaper-uhdpaper.com-153@5@b.jpg"
+    path = "/home/mhn/.wallpaper/Wallpaper Alchemy - Frieren Fantasy Wallpaper – Magical World 4K.jpg"
 
     [wallpaper.monitors.HDMI-A-1]
-    path = "/home/mhn/.wallpaper/sunset-clouds-mountains-anime-scenery-4k-wallpaper-uhdpaper.com-153@5@b.jpg"
+    path = "/home/mhn/.wallpaper/Wallpaper Alchemy - Frieren Fantasy Wallpaper – Magical World 4K.jpg"
 
     [[wallpaper.favorite]]
     builtin_palette = "Tokyo-Night"
@@ -363,9 +363,6 @@ directory = "/home/mhn/.wallpaper"
 
 [widget.bar]
 type = "noctalia/world_clock:bar"
-
-[widget.bar_2]
-type = "henriksvensson/beszel-desktop:bar"
 
 [widget.bar_3]
 type = "rylos/usb-manager:bar"
@@ -419,4 +416,5 @@ type = "noctalia/screen_recorder:recorder"
 show_condition = false
 
 [widget.workspaces]
-hide_when_empty = true
+label_source = "name"
+max_label_chars = 2
