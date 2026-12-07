@@ -6,18 +6,14 @@ device_options = {
         thunderbird = "11",
         zen = "12",
         mumble = "13",
-        psysonic = "14",
         virt_manager = "15",
         telegram = "16",
         gajim = "16",
+        psysonic = "17",
         obs = "18",
         qbittorrent = "19",
     },
 }
-
-hl.on("hyprland.start", function()
-    hl.exec_cmd("uwsm app -- waybar -c ~/.config/waybar/config-pc.jsonc")
-end)
 
 hl.config({ cursor = { default_monitor = "DP-1" } })
 hl.monitor({ output = "DP-1", mode = "preferred", position = "0x0", scale = 1 })
