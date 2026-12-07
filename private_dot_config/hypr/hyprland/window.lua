@@ -33,7 +33,7 @@ hl.window_rule({
     float = true,
     center = true,
     suppress_event = "fullscreen",
-    size = {"(monitor_w * 0.40)", "(monitor_h * 0.50)"},
+    size = { "(monitor_w * 0.40)", "(monitor_h * 0.50)" },
 })
 hl.window_rule({ match = { class = "org.gajim.Gajim" }, workspace = device_options.win_workspaces.gajim })
 hl.window_rule({

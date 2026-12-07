@@ -38,8 +38,22 @@ hl.bind("SUPER + SHIFT + Down", hl.dsp.window.move({ direction = "d" }))
 hl.bind("SUPER + SHIFT + Up", hl.dsp.window.move({ direction = "u" }))
 hl.bind("SUPER + SHIFT + Right", hl.dsp.window.move({ direction = "r" }))
 
-hl.bind("SUPER + S", hl.dsp.window.cycle_next({ next = false, tiled = true }))
-hl.bind("SUPER + T", hl.dsp.window.cycle_next({ next = true, tiled = true }))
+hl.bind(
+    "SUPER + S",
+    utils.layout_bind({
+        master = hl.dsp.layout("cycleprev"),
+        scrolling = hl.dsp.layout("focus l"),
+    }),
+    { repeating = true }
+)
+hl.bind(
+    "SUPER + T",
+    utils.layout_bind({
+        master = hl.dsp.layout("cyclenext"),
+        scrolling = hl.dsp.layout("focus r"),
+    }),
+    { repeating = true }
+)
 hl.bind("SUPER + R", hl.dsp.focus({ last = true }))
 hl.bind("SUPER + A", function ()
     hl.dispatch(hl.dsp.window.cycle_next({ floating = not hl.get_active_window().floating }))
