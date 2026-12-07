@@ -193,8 +193,8 @@ blur {
 
 spawn-at-startup "noctalia"
 spawn-at-startup "/usr/lib/xdg-desktop-portal" "-r"
-spawn-at-startup "udiskie"
 spawn-at-startup "easyeffects" "--gapplication-service"
+// spawn-at-startup "udiskie"
 // spawn-at-startup "hyprpaper" // hyprpaper.service
 // spawn-sh-at-startup "swayidle -C ~/.config/swayidle/config-niri"
 // spawn-at-startup "gammastep-indicator" "-r" "-l" "35.73001482117079:51.307652033138496"
@@ -349,22 +349,11 @@ window-rule {
 
 window-rule {
     match app-id="Mbtop"
-    match app-id="Mmixer"
 
     background-effect {
         xray false
         blur true
     }
-}
-
-window-rule {
-    match app-id="org.pulseaudio.pavucontrol"
-    match app-id="Mmixer"
-
-    open-floating true
-    default-column-width { fixed 500; }
-    default-window-height { fixed 600; }
-    default-floating-position x=10 y=10 relative-to="bottom-right"
 }
 
 window-rule {
@@ -650,8 +639,6 @@ binds {
 
     // scratchpads
     Mod+Shift+Semicolon repeat=false hotkey-overlay-title="Toggle Scratchpad: Mbtop" { spawn "nscratch" "-a" "-m" "-id" "Mbtop" "-s" "footclient -a Mbtop -T btop -L btop -p 0"; }
-    Mod+Shift+Y repeat=false hotkey-overlay-title="Toggle Scratchpad: Mmixer" { spawn "nscratch" "-a" "-m" "-id" "Mmixer" "-s" "footclient -a Mmixer -T wiremix -L wiremix -v output"; }
-    Mod+Shift+CTRL+Y repeat=false hotkey-overlay-title="Toggle Scratchpad: pavucontrol" { spawn "nscratch" "-a" "-m" "-id" "org.pulseaudio.pavucontrol" "-s" "pavucontrol -t 4"; }
 
     Mod+Grave repeat=false hotkey-overlay-title=null { spawn "noctalia" "msg" "bar-toggle"; }
     //Mod+Grave repeat=false hotkey-overlay-title=null { spawn "killall" "-SIGUSR1" "waybar"; }
@@ -660,7 +647,7 @@ binds {
     // Mod+Shift+Q repeat=false hotkey-overlay-title="Shutdown Menu" { spawn "fuzzel-shutdown-menu"; }
     // Mod+Shift+Ctrl+Q repeat=false hotkey-overlay-title="Quit" { quit; }
     Mod+Shift+Q repeat=false hotkey-overlay-title="Power Menu: Toggle" { spawn "noctalia" "msg" "panel-toggle" "session"; }
-    Mod+M repeat=false hotkey-overlay-title="Dash" { spawn "noctalia" "msg" "panel-toggle" "tray-drawer"; }
+    Mod+M repeat=false hotkey-overlay-title="Tray" { spawn "noctalia" "msg" "panel-toggle" "tray-drawer"; }
 
     // mouse
     Mod+Ctrl+Shift+H repeat=true { spawn "ydotool" "mousemove" "-x" "-20" "-y" "0"; }
