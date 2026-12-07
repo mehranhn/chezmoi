@@ -1,0 +1,17 @@
+#!/bin/sh
+
+app_id="$1"
+shift
+
+client_id=$(
+    mmsg get all-clients |
+    jq -r --arg app "$app_id" \
+        '.clients[] | select(.appid == $app) | .id' |
+    head -n1
+)
+
+if [[ -n "$client_id" && "$client_id" != "null" ]]; then
+    mmsg dispatch focusid "client,$client_id"
+else
+    "$@" >/dev/null 2>&1 &
+fi
