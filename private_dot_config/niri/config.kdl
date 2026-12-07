@@ -271,6 +271,7 @@ window-rule {
 
 layer-rule {
     match namespace="notifications"
+    match namespace="noctalia-notification"
 
     block-out-from "screencast"
 }
@@ -668,8 +669,6 @@ recent-windows {
         Mod+Shift+Tab   { previous-window scope="output"; }
         Alt+Grave       { next-window     scope="workspace"; }
         Alt+Shift+Grave { previous-window scope="workspace"; }
-        Alt+Tab         { next-window     scope="all"; }
-        Alt+Shift+Tab   { previous-window scope="all"; }
     }
 }
 
