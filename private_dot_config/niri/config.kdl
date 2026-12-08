@@ -191,7 +191,7 @@ blur {
     // saturation 1.5
 }
 
-spawn-at-startup "noctalia"
+// spawn-at-startup "noctalia" // noctalia.service
 spawn-at-startup "/usr/lib/xdg-desktop-portal" "-r"
 spawn-at-startup "easyeffects" "--gapplication-service"
 // spawn-at-startup "udiskie"
