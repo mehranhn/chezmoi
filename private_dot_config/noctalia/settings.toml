@@ -2,9 +2,11 @@
 order = [ "default" ]
 
     [bar.default]
+    background_opacity = 0.7999999821186066
     end = [ "media", "group:g4", "group:g3", "group:g1", "group:g2" ]
     margin_ends = 0
     panel_overlap = 3
+    shadow = false
     start = [ "workspaces", "active_window" ]
 
         [[bar.default.capsule_group]]
