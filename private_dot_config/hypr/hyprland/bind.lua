@@ -187,7 +187,7 @@ hl.bind("SUPER + SHIFT + F", hl.dsp.window.fullscreen({ mode = "fullscreen", act
 hl.bind("SUPER + SHIFT + P", hl.dsp.window.pin({ action = "toggle" }))
 hl.bind("SUPER + SHIFT + D", hl.dsp.group.toggle())
 -- hl.bind("SUPER + GRAVE", hl.dsp.exec_raw("killall -SIGUSR1 waybar"))
-hl.bind("SUPER + GRAVE", hl.dsp.dpms("toggle"))
+hl.bind("SUPER + GRAVE", hl.dsp.exec_raw("noctalia msg bar-toggle"))
 -- hl.bind("SUPER + BACKSLASH", function()
 --     hl.timer(function()
 --         hl.dispatch(hl.dsp.dpms({}))
