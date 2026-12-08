@@ -38,8 +38,10 @@ hl.config({
     },
     misc = {
         initial_workspace_tracking = 2,
-        exit_window_retains_fullscreen = false,
-        on_focus_under_fullscreen = 0,
+        key_press_enables_dpms = true,
+        mouse_move_enables_dpms = true,
+        -- exit_window_retains_fullscreen = 0,
+        -- on_focus_under_fullscreen = 0,
         -- hide_special_on_workspace_change = true,
         -- movefocus_cycles_groupfirst = true,
     },
