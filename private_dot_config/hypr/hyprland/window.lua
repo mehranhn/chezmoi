@@ -1,7 +1,7 @@
 hl.window_rule({ match = { class = "Myazi" }, workspace = device_options.win_workspaces.yazi, maximize = true })
 hl.window_rule({ match = { class = "Mnvim" }, workspace = device_options.win_workspaces.nvim, maximize = true })
 hl.window_rule({
-    match = { class = "com.github.iwalton3.jellyfin-media-player" },
+    match = { class = "org.jellyfin.JellyfinDesktop" },
     workspace = device_options.win_workspaces.jellyfin,
     idle_inhibit = "fullscreen",
     fullscreen = true,
@@ -24,11 +24,11 @@ hl.window_rule({
 })
 hl.window_rule({ match = { class = "virt-manager" }, workspace = device_options.win_workspaces.virt_manager })
 hl.window_rule({
-    match = { class = "^(org.telegram.desktop|telegramdesktop)$" },
+    match = { class = "org.telegram.desktop" },
     workspace = device_options.win_workspaces.telegram,
 })
 hl.window_rule({
-    match = { class = "^(org.telegram.desktop|telegramdesktop)$", title = "^(Media viewer)$" },
+    match = { class = "org.telegram.desktop", title = "Media viewer" },
     workspace = device_options.win_workspaces.telegram,
     float = true,
     center = true,

@@ -416,5 +416,6 @@ type = "noctalia/screen_recorder:recorder"
 show_condition = false
 
 [widget.workspaces]
+hide_when_empty = true
 label_source = "name"
 max_label_chars = 3
