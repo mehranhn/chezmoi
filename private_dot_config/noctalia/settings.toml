@@ -6,7 +6,6 @@ order = [ "default" ]
     end = [ "media", "group:g4", "group:g3", "group:g1", "group:g2" ]
     margin_ends = 0
     panel_overlap = 3
-    shadow = false
     start = [ "workspaces", "active_window" ]
 
         [[bar.default.capsule_group]]
@@ -258,7 +257,6 @@ download_dir = "/home/mhn/.wallpaper"
 [plugins]
 auto_update = "official"
 enabled = [
-    "emrtnn/pass",
     "cleboost/ssh-launcher",
     "noctalia/world_clock",
     "noctalia/screen_recorder",
@@ -266,7 +264,8 @@ enabled = [
     "crian/screenshot-menu",
     "tjswysqh-afk/zellij-provider",
     "rylos/usb-manager",
-    "borderliner/jalali_calendar"
+    "borderliner/jalali_calendar",
+    "mellotanica/launcher-pass"
 ]
 
 [shell]
@@ -291,7 +290,8 @@ screen_time_enabled = true
         "org.qbittorrent.qBittorrent",
         "Psysonic",
         "info.mumble.Mumble",
-        "zen"
+        "zen",
+        "virt-manager"
     ]
 
     [shell.mpris]
@@ -335,7 +335,7 @@ screen_time_enabled = true
 [theme]
 builtin = "Tokyo-Night"
 community_palette = "ADW"
-mode = "dark"
+source = "builtin"
 wallpaper_scheme = "m3-content"
 
     [theme.templates]
@@ -361,6 +361,30 @@ directory = "/home/mhn/.wallpaper"
     palette_source = "builtin"
     path = "/home/mhn/.wallpaper/Wallpaper Alchemy - Frieren Fantasy Wallpaper – Magical World 4K.jpg"
     theme_mode = "dark"
+
+    [[wallpaper.favorite]]
+    path = "/home/mhn/.wallpaper/wallpaper_27.png"
+
+    [[wallpaper.favorite]]
+    path = "/home/mhn/.wallpaper/Wallpaper Alchemy - Red Luffy Silhouette One Piece 4K Wallpaper.jpg"
+
+    [[wallpaper.favorite]]
+    path = "/home/mhn/.wallpaper/Wallpaper Alchemy - Frieren Twilight Valley 4K Wallpaper.jpg"
+
+    [[wallpaper.favorite]]
+    path = "/home/mhn/.wallpaper/Wallpaper Alchemy - Frieren Anime Wallpaper – Blue Flower Field.jpg"
+
+    [[wallpaper.favorite]]
+    builtin_palette = "Tokyo-Night"
+    palette_source = "builtin"
+    path = "/home/mhn/.wallpaper/wallhaven-ogw8p7_3840x2160.png"
+    theme_mode = "dark"
+
+    [[wallpaper.favorite]]
+    path = "/home/mhn/.wallpaper/Wallpaper Alchemy - Jinx League of Legends Fire 4K Wallpaper.jpg"
+
+    [[wallpaper.favorite]]
+    path = "/home/mhn/.wallpaper/1387138.png"
 
 [widget.bar]
 type = "noctalia/world_clock:bar"
