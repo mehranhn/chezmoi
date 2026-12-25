@@ -252,6 +252,7 @@ hl.bind("XF86MonBrightnessUp", hl.dsp.exec_raw("noctalia msg brightness-up"), { 
 -- focus or launch
 hl.bind("SUPER + P", utils.focus_or_launch("Myazi", "footclient -a Myazi -T yazi -L yazi"))
 hl.bind("SUPER + C", utils.focus_or_launch("Mnvim", "footclient -a Mnvim -T neovim -L zellij a -c dev"))
+hl.bind("SUPER + V", utils.focus_or_launch("Mnvim2", "footclient -a Mnvim2 -T neovim -L zellij a -c dev2"))
 hl.bind("SUPER + B", utils.focus_or_launch("zen", "zen-browser"))
 
 hl.bind("SUPER + mouse:272", hl.dsp.window.drag())

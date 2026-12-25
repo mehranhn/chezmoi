@@ -2,6 +2,7 @@ device_options = {
     win_workspaces = {
         yazi = "3",
         nvim = "4",
+        nvim2 = "4",
         jellyfin = "7",
         thunderbird = "1",
         zen = "2",

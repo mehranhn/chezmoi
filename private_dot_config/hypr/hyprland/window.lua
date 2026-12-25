@@ -1,5 +1,6 @@
 hl.window_rule({ match = { class = "Myazi" }, workspace = device_options.win_workspaces.yazi, maximize = true })
 hl.window_rule({ match = { class = "Mnvim" }, workspace = device_options.win_workspaces.nvim, maximize = true })
+hl.window_rule({ match = { class = "Mnvim2" }, workspace = device_options.win_workspaces.nvim2, maximize = true })
 hl.window_rule({
     match = { class = "org.jellyfin.JellyfinDesktop" },
     workspace = device_options.win_workspaces.jellyfin,
