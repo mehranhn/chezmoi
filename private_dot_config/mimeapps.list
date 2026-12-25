@@ -12,7 +12,7 @@ application/xps=org.pwmt.zathura.desktop
 image/jpeg=com.system76.CosmicViewer.desktop
 image/jpg=imv.desktop
 image/png=com.system76.CosmicViewer.desktop
-inode/directory=pcmanfm.desktop
+inode/directory=dev.noctalia.luciole.desktop
 text/html=zen.desktop
 text/plain=nvim.desktop
 video/mp4=mpv.desktop
@@ -54,6 +54,7 @@ audio/ogg=mpv.desktop
 audio/wav=mpv.desktop
 audio/webm=mpv.desktop
 audio/x-flac=mpv.desktop
+text/rust=org.neovim.nvim.desktop
 
 [Added Associations]
 application/vnd.ms-visio.drawing.main+xml=libreoffice-draw.desktop;
@@ -97,3 +98,4 @@ audio/wav=mpv.desktop;
 audio/webm=mpv.desktop;
 audio/x-flac=mpv.desktop;
 message/rfc822=userapp-Thunderbird-W40WZ3.desktop;
+text/rust=neovide.desktop;org.neovim.nvim.desktop;

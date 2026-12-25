@@ -14,7 +14,7 @@ hl.config({
             -- size = 8,
             passes = 1,
             variant = "heat_shimmer",
-            -- xray = false,
+            xray = true,
             popups = true,
         },
         shadow = {

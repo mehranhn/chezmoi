@@ -4,6 +4,7 @@ hl.window_rule({
     float = true,
     size = { "(monitor_w * 0.95)", "(monitor_h * 0.90)" },
     center = true,
+    xray = false,
 })
 hl.bind("SUPER + SHIFT + SEMICOLON", hl.dsp.workspace.toggle_special("btop"))
 

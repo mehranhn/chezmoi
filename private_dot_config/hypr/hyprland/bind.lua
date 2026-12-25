@@ -54,8 +54,8 @@ hl.bind(
     }),
     { repeating = true }
 )
-hl.bind("SUPER + R", hl.dsp.focus({ last = true }))
-hl.bind("SUPER + A", function ()
+hl.bind("SUPER + R", hl.dsp.focus({ last = true }), { repeating = true })
+hl.bind("SUPER + A", function()
     hl.dispatch(hl.dsp.window.cycle_next({ floating = not hl.get_active_window().floating }))
 end)
 
@@ -219,39 +219,15 @@ hl.bind("SUPER + SHIFT + CTRL + R", hl.dsp.exec_raw("noctalia msg screenshot-ful
 hl.bind("SUPER + SHIFT + Q", hl.dsp.exec_raw("noctalia msg panel-toggle session"))
 
 hl.bind("ALT + F1", hl.dsp.exec_raw("noctalia msg volume-mute"), { locked = true })
-hl.bind(
-    "ALT + F2",
-    hl.dsp.exec_raw("noctalia msg volume-down 5"),
-    { locked = true, repeating = true }
-)
-hl.bind(
-    "ALT + F3",
-    hl.dsp.exec_raw("noctalia msg volume-up 5"),
-    { locked = true, repeating = true }
-)
+hl.bind("ALT + F2", hl.dsp.exec_raw("noctalia msg volume-down 5"), { locked = true, repeating = true })
+hl.bind("ALT + F3", hl.dsp.exec_raw("noctalia msg volume-up 5"), { locked = true, repeating = true })
 hl.bind("SUPER + F1", hl.dsp.exec_raw("noctalia msg mic-mute"), { locked = true })
-hl.bind(
-    "SUPER + F2",
-    hl.dsp.exec_raw("noctalia msg mic-volume-down 5"),
-    { locked = true, repeating = true }
-)
-hl.bind(
-    "SUPER + F3",
-    hl.dsp.exec_raw("noctalia msg mic-volume-up 5"),
-    { locked = true, repeating = true }
-)
+hl.bind("SUPER + F2", hl.dsp.exec_raw("noctalia msg mic-volume-down 5"), { locked = true, repeating = true })
+hl.bind("SUPER + F3", hl.dsp.exec_raw("noctalia msg mic-volume-up 5"), { locked = true, repeating = true })
 
 hl.bind("XF86AudioMute", hl.dsp.exec_raw("noctalia msg volume-mute"), { locked = true })
-hl.bind(
-    "XF86AudioLowerVolume",
-    hl.dsp.exec_raw("noctalia msg volume-down 5"),
-    { locked = true, repeating = true }
-)
-hl.bind(
-    "XF86AudioRaiseVolume",
-    hl.dsp.exec_raw("noctalia msg volume-up 5"),
-    { locked = true, repeating = true }
-)
+hl.bind("XF86AudioLowerVolume", hl.dsp.exec_raw("noctalia msg volume-down 5"), { locked = true, repeating = true })
+hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_raw("noctalia msg volume-up 5"), { locked = true, repeating = true })
 hl.bind("XF86AudioMicMute", hl.dsp.exec_raw("noctalia msg mic-mute"), { locked = true })
 hl.bind("SUPER + XF86AudioMute", hl.dsp.exec_raw("noctalia msg mic-mute"), { locked = true })
 hl.bind(

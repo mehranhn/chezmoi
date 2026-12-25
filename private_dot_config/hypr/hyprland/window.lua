@@ -70,3 +70,4 @@ hl.window_rule({
 
 hl.layer_rule({ match = { namespace = "notifications" }, no_screen_share = true })
 hl.layer_rule({ match = { namespace = "launcher" }, blur = true, xray = false })
+hl.layer_rule({ match = { namespace = "noctalia-panel" }, blur = true, xray = false })
